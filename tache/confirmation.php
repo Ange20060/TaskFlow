@@ -1,6 +1,7 @@
 <?php
-session_start();
-include_once __DIR__ . '/../traitement/config.php';
+require_once '../app/Core/Database.php';
+
+$conn = Database::connect();
 
 $projetId = $_GET['projet_id'];
 $query = "SELECT * FROM projets WHERE id = :projet_id";

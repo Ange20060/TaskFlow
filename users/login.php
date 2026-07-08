@@ -7,7 +7,9 @@ use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 
 
-include_once __DIR__ . '/../traitement/config.php';
+require_once '../app/Core/Database.php';
+
+$conn = Database::connect();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $username = $_POST['username'];

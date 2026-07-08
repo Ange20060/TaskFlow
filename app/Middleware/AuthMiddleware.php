@@ -1,8 +1,10 @@
 <?php
 
 require_once __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/../traitement/config.php';
-include_once __DIR__ . '/../traitement/jwt.php';
+require_once '../app/Core/Database.php';
+
+$conn = Database::connect();
+include_once __DIR__ . '/../config/jwt.php';
 
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;

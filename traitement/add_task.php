@@ -1,7 +1,8 @@
 <?php
-session_start();
-include_once __DIR__ . '/../traitement/config.php';
-require_once "../middleware/auth.php";
+require_once '../app/Core/Database.php';
+
+$conn = Database::connect();
+require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 
 $taskName = $_POST['task_name'];

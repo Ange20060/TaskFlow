@@ -1,11 +1,9 @@
 <?php
-session_start();
-include_once __DIR__ . '/../traitement/config.php';
-require_once "../middleware/auth.php";
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../users/login.php");
-    exit();
-}
+require_once '../app/Core/Database.php';
+
+$conn = Database::connect();
+require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
+
 
 $taskId = $_GET['task_id'] ?? $_GET['id'] ?? null;
 

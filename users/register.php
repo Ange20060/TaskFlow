@@ -1,6 +1,8 @@
 <?php
 
-include_once __DIR__ . '/../traitement/config.php';
+require_once '../app/Core/Database.php';
+
+$conn = Database::connect();
 
 if (isset($_POST['submit'])) {
     $username = $_POST['username'];

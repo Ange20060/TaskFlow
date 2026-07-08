@@ -1,11 +1,9 @@
 <?php
-session_start();
-include_once __DIR__ . '/../traitement/config.php';
+require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
+require_once '../app/Core/Database.php';
 
-if (!isset($_SESSION['username'])) {
-  header("Location: /evolution/taskflow/users/login.php");
-  exit();
-}
+$conn = Database::connect();
+
 
 $projectId = $_GET['projet_id'] ?? null;
 $project = null;
